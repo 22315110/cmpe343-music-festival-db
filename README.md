@@ -1,70 +1,49 @@
-# 🎸 Music Festival & Concert Management — Relational Database System (`CMPE 343`)
+# Music Festival & Concert Management Database (CMPE 343)
 
 **University:** Cyprus International University (CIU)  
-**Course:** `CMPE 343` — Database Management Systems and Programming I (Fall 2026–2027)  
-**Instructors:** Prof. Dr. Melike Şah Direkoğlu & Behnam Shahriari  
-**Database Engine:** PostgreSQL (Hosted on **Supabase Cloud**)
+**Course:** CMPE 343 - Database Management Systems and Programming I (Fall 2026-2027)  
+**Instructors:** Prof. Dr. Melike Sah Direkoglu & Behnam Shahriari  
+**Database Platform:** PostgreSQL (Supabase)
 
----
+## 1. Project Overview
 
-## 📌 1. Project Overview
-This repository contains the complete database design, Data Definition Language (DDL) schema, Data Manipulation Language (DML) seed dataset, Entity-Relationship Diagram (ERD), Relational Model, and 15 analytical/statistical management queries for a multi-stage **Music Festival & Concert Management System**.
+This repository contains our database design, DDL statements, DML sample data, ER diagram, relational model, and 15 SQL queries for a Music Festival & Concert Management system.
 
----
-
-## 🗂️ 2. Repository Structure
+## 2. Project Structure
 
 ```text
-cmpe343-sql-project/
+cmpe343-music-festival-db/
 ├── docs/
-│   ├── ERD_AND_RELATIONAL_MODEL.md   # Mermaid Crow's Foot ERD & Relational Schema Notation
-│   └── PROJECT_REPORT_DRAFT.md       # Academic English Project Report (Ready for Word/PDF export)
+│   └── ERD_AND_RELATIONAL_MODEL.md
 ├── sql/
-│   ├── 01_schema_ddl.sql             # 7 Tables with PK, FK, UNIQUE, CHECK, and DEFAULT constraints
-│   ├── 02_seed_and_dml.sql           # 62 fictional records (INSERT) + UPDATE and DELETE operations
-│   └── 03_analytical_queries.sql     # 15 statistical & management SQL queries
-├── .env.example                      # Safe template for database connection environment variables
-├── .gitignore                        # Prevents committing real passwords or .env files
-└── README.md                         # Project documentation
+│   ├── 01_schema_ddl.sql
+│   ├── 02_seed_and_dml.sql
+│   ├── 03_queries_part1.sql
+│   └── 04_queries_part2.sql
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
----
+## 3. Database Tables
 
-## 🏗️ 3. Database Schema (7 Normalized Tables)
+The database consists of 7 normalized tables:
 
-1. **`festivals`**: Core festival metadata, dates, city, maximum capacity, and status.
-2. **`stages`**: Stages belonging to each festival ($1:N$ with `festivals`).
-3. **`artists`**: Solo artists and bands performing across festivals.
-4. **`performances`**: Junction table ($M:N$) linking `festivals`, `stages`, and `artists` with date, time slots, fees, and headliner flags.
-5. **`attendees`**: Registered concertgoers and demographic details (`birth_date`).
-6. **`tickets`**: Junction table ($M:N$) linking `festivals` and `attendees` with tiered pricing (`VIP`, `REGULAR`, `STUDENT`, `EARLY BIRD`) and payment status.
-7. **`sponsors`**: Corporate sponsorship contracts per festival ($1:N$ with `festivals`).
+1. `festivals` - Stores festival name, city, start/end dates, maximum capacity, and status.
+2. `stages` - Stores stage details and capacity for each festival (`festival_id` FK).
+3. `artists` - Stores artist/band information, music genre, country, and contact email.
+4. `performances` - Connects `festivals`, `stages`, and `artists` with date, start/end time, performance fee, and headliner flag.
+5. `attendees` - Stores registered participant information and birth date.
+6. `tickets` - Connects `festivals` and `attendees` with ticket type (`VIP`, `REGULAR`, `STUDENT`, `EARLY BIRD`), price, purchase date, and payment status.
+7. `sponsors` - Stores sponsorship agreements, tier (`Platinum`, `Gold`, `Silver`, `Bronze`), and funding amount per festival (`festival_id` FK).
 
-👉 See [docs/ERD_AND_RELATIONAL_MODEL.md](./docs/ERD_AND_RELATIONAL_MODEL.md) for the full visual Entity-Relationship Diagram and Relational Model.
+For the full ER Diagram and Relational Model, see [docs/ERD_AND_RELATIONAL_MODEL.md](./docs/ERD_AND_RELATIONAL_MODEL.md).
 
----
+## 4. SQL Queries Overview
 
-## 📊 4. Summary of the 15 Analytical SQL Queries (`sql/03_analytical_queries.sql`)
+- `sql/03_queries_part1.sql` (Queries 1-8): Aggregations (`COUNT`, `SUM`, `AVG`, `ROUND`), `GROUP BY`, `HAVING`, multi-table `INNER JOIN`, and string functions (`UPPER`, `LOWER`, `CONCAT`, `LEFT`, `LENGTH`).
+- `sql/04_queries_part2.sql` (Queries 9-15): Date/time functions (`AGE`, `EXTRACT`, duration calculations), subqueries (`WHERE > AVG`, `IN`), `CASE WHEN`, `COALESCE`, `LEFT JOIN`, window functions (`RANK() OVER`), and CTEs (`WITH`).
 
-| # | Analytical Focus | Key SQL Concepts Used |
-| :-: | :--- | :--- |
-| **Q1** | Ticket Sales & Revenue Breakdown by Tier | `GROUP BY`, `COUNT`, `SUM`, `ORDER BY` |
-| **Q2** | Sponsorship Revenue & Avg Contribution by Tier | `GROUP BY`, `SUM`, `AVG`, `ROUND` (Numeric) |
-| **Q3** | Festival Ticket Revenue & Avg Ticket Price | `INNER JOIN`, `GROUP BY`, `COUNT`, `SUM`, `AVG`, `ROUND` |
-| **Q4** | Artist Concert Count & Total Fee Earnings | `INNER JOIN`, `GROUP BY`, `COUNT`, `SUM` |
-| **Q5** | High-Budget Festivals Audit (>$75,000 Artist Cost) | `INNER JOIN`, `GROUP BY`, `HAVING` |
-| **Q6** | Master Operations Schedule Across 4 Tables | `3x INNER JOIN`, Multi-column `ORDER BY` |
-| **Q7** | Attendee Badge Directory Formatting | `String Functions` (`UPPER`, `CONCAT`, `LOWER`, `LENGTH`) |
-| **Q8** | Promotional Artist & Stage Lineup Banners | `String Functions` (`CONCAT`, `UPPER`, `LEFT`) + `JOIN` |
-| **Q9** | Attendee Age & Demographic Breakdown | `Date Functions` (`AGE`, `EXTRACT`, `CURRENT_DATE`) |
-| **Q10** | Festival Days & Average Concert Slot Duration (Mins) | `Date/Time Math`, `EXTRACT(EPOCH)`, `ROUND` |
-| **Q11** | Above-Average Paid Performances | `Scalar Subquery` (`WHERE fee > (SELECT AVG...)`) |
-| **Q12** | VIP Ticket Holders Contact Directory | `IN Subquery` |
-| **Q13** | Customer Spending Tier Segmentation | `Advanced SQL`: `CASE WHEN`, `COALESCE`, `LEFT JOIN` |
-| **Q14** | Artist Fee Ranking Within Each Festival | `Advanced SQL`: `Window Function` (`RANK() OVER`) |
-| **Q15** | Executive Financial P&L Report (Net Profit per Festival) | `Advanced SQL`: `WITH CTE`, `COALESCE`, `LEFT JOIN` |
+## 5. Configuration Note
 
----
-
-## 🔒 5. Security & Environment Variables
-No database passwords, connection strings, or API keys are committed to this repository. Copy `.env.example` to `.env` locally when connecting via external clients.
+Database credentials and connection strings are not uploaded to GitHub. See `.env.example` for the environment variable structure.
