@@ -1,0 +1,13 @@
+# Environment Variables & Secrets (NEVER commit real credentials to GitHub!)
+.env
+.env.local
+*.env
+
+# Assignment handout PDF (keep local)
+Term Project -Fall 2026-2027.pdf
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
