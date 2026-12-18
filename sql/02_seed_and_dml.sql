@@ -81,4 +81,12 @@ VALUES
     (904, 2, 'Riviera Bank', 'Finance', 'Silver', 45000.00),
     (905, 3, 'AeroTech Telecom', 'Telecom', 'Platinum', 130000.00),
     (906, 4, 'Aegean Brew Co.', 'Beverage', 'Gold', 75000.00),
-    (907, 5, 'Anatolia Sound Systems', 'Audio Gear', 'Bronze', 30000.00);
+    (907, 5, 'Anatolia Sound Systems', 'Audio Gear', 'Bronze', 30000.00);  
+-- Update pending ticket payment status
+UPDATE tickets
+SET payment_status = 'paid'
+WHERE ticket_id = 5015;
+
+-- Remove cancelled sponsorship contract
+DELETE FROM sponsors
+WHERE sponsor_id = 907;
