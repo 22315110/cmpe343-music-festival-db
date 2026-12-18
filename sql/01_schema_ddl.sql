@@ -42,3 +42,35 @@ CREATE TABLE performances (
     FOREIGN KEY (stage_id) REFERENCES stages(stage_id),
     FOREIGN KEY (artist_id) REFERENCES artists(artist_id)
 );
+
+CREATE TABLE attendees (
+    attendee_id INT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    birth_date DATE NOT NULL,
+    registration_date DATE DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE tickets (
+    ticket_id INT PRIMARY KEY,
+    festival_id INT NOT NULL,
+    attendee_id INT NOT NULL,
+    ticket_type VARCHAR(20) NOT NULL CHECK (ticket_type IN ('VIP', 'REGULAR', 'STUDENT', 'EARLY BIRD')),
+    price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
+    purchase_date DATE DEFAULT CURRENT_DATE,
+    payment_status VARCHAR(20) DEFAULT 'paid',
+    FOREIGN KEY (festival_id) REFERENCES festivals(festival_id),
+    FOREIGN KEY (attendee_id) REFERENCES attendees(attendee_id)
+);
+
+CREATE TABLE sponsors (
+    sponsor_id INT PRIMARY KEY,
+    festival_id INT NOT NULL,
+    company_name VARCHAR(100) NOT NULL,
+    industry VARCHAR(50) NOT NULL,
+    sponsorship_tier VARCHAR(20) DEFAULT 'Gold' CHECK (sponsorship_tier IN ('Platinum', 'Gold', 'Silver', 'Bronze')),
+    sponsorship_amount DECIMAL(12, 2) NOT NULL CHECK (sponsorship_amount > 0),
+    FOREIGN KEY (festival_id) REFERENCES festivals(festival_id)
+);
